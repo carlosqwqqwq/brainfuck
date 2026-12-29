@@ -32,7 +32,7 @@ void out_data(char d)
 
     if (fpgolden)
     {
-        char ch = fgetc(fpgolden);
+        int ch = fgetc(fpgolden);
         if (d != ch)
         {
             fprintf(stderr, "Unexpected output '%c' != golden '%c'\n", d, ch);
@@ -158,7 +158,7 @@ int main(int argc, char *argv[])
         bzero(code, sizeof(code));
         ncode = 0;
 
-        char ch;
+        int ch;
 
         do {
             ch = fgetc(fp);
